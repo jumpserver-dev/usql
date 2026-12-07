@@ -20,6 +20,7 @@ define make_artifact_full
 	GOOS=$(1) GOARCH=$(2) $(USQLBUILD) -o $(BUILDDIR)/$(NAME)-$(1)-$(2)
 	mkdir -p $(BUILDDIR)/$(NAME)-$(VERSION)-$(1)-$(2)
 	cp $(BUILDDIR)/$(NAME)-$(1)-$(2) $(BUILDDIR)/$(NAME)-$(VERSION)-$(1)-$(2)/$(NAME)
+	cp third_party/readline/LICENSE $(BUILDDIR)/$(NAME)-$(VERSION)-$(1)-$(2)/readline-LICENSE
 	cd $(BUILDDIR) && tar -czvf $(NAME)-$(VERSION)-$(1)-$(2).tar.gz $(NAME)-$(VERSION)-$(1)-$(2)
 	rm -rf $(BUILDDIR)/$(NAME)-$(VERSION)-$(1)-$(2) $(BUILDDIR)/$(NAME)-$(1)-$(2)
 endef
