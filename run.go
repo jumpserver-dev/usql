@@ -16,6 +16,7 @@ import (
 	"path/filepath"
 	"strings"
 
+	"github.com/jumpserver-dev/usql/internal/terminal"
 	"github.com/mattn/go-isatty"
 	"github.com/spf13/cobra"
 	"github.com/spf13/pflag"
@@ -311,7 +312,12 @@ func Run(ctx context.Context, args *Args, connections map[string]interface{}, in
 		}
 	}
 	// create input/output
-	l, err := rline.New(interactive, cygwin, forceNonInteractive, args.Out, env.HistoryFile(u))
+	var l rline.IO
+	if interactive && !forceNonInteractive && args.Out == "" {
+		l, err = terminal.New(env.HistoryFile(u))
+	} else {
+		l, err = rline.New(interactive, cygwin, forceNonInteractive, args.Out, env.HistoryFile(u))
+	}
 	if err != nil {
 		return err
 	}
